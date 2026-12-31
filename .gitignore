@@ -1,0 +1,25 @@
+# exclude all
+/*
+
+# Gradle stuff
+!gradle/
+!gradlew
+!gradlew.bat
+!build.gradle
+!gradle.properties
+!settings.gradle
+
+# Other Files.
+!LICENSE.txt
+!README.md
+!THIRD_PARTY_LICENSES.md
+
+# Include git important files
+!.gitmodules
+!.gitignore
+!.github/
+
+# Include Important Folders
+!src/
+!jitpack.yml
+!CHANGELOG.md

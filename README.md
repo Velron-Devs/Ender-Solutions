@@ -38,7 +38,7 @@ repositories {
 }
 
 dependencies {
-    implementation "com.github.Velron-Devs:Ender-Solutions:1.0.1-neoforge-26.1.2"
+    implementation "com.github.Velron-Devs:Ender-Solutions:2.0.0-neoforge-26.1.2"
 }
 ```
 

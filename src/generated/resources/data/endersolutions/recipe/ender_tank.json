@@ -1,0 +1,18 @@
+{
+  "type": "endersolutions:create_recipe",
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "C": "minecraft:cauldron",
+    "O": "#c:obsidians",
+    "P": "#c:ender_pearls",
+    "W": "#c:wools"
+  },
+  "pattern": [
+    "BWB",
+    "OCO",
+    "BPB"
+  ],
+  "result": {
+    "id": "endersolutions:ender_tank"
+  }
+}

@@ -1,0 +1,15 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "velrondevs.endersolutions.lib.internal.mixin",
+    "plugin": "velrondevs.endersolutions.lib.internal.mixin.ESMixinPlugin",
+    "target": "@env(DEFAULT)",
+    "compatibilityLevel": "JAVA_17",
+    "client": [
+        
+        "ItemRendererMixin",
+        "MinecraftMixin",
+        "ShaderInstanceMixin"
+        
+    ]
+}

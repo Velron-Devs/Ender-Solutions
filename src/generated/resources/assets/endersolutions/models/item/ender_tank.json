@@ -1,0 +1,5 @@
+{
+  "parent": "minecraft:item/generated",
+  "class": "velrondevs.endersolutions.client.render.item.EnderTankItemRender",
+  "loader": "endersolutions:class"
+}

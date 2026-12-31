@@ -1,0 +1,96 @@
+package velrondevs.endersolutions.lib.model.pipeline;
+
+import velrondevs.endersolutions.lib.model.CachedFormat;
+import velrondevs.endersolutions.lib.model.IVertexConsumer;
+import velrondevs.endersolutions.lib.model.Quad;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.Direction;
+import org.jetbrains.annotations.Nullable;
+
+import javax.annotation.OverridingMethodsMustInvokeSuper;
+
+import static java.util.Objects.requireNonNull;
+
+public abstract class QuadTransformer implements IVertexConsumer, IPipelineConsumer {
+
+    protected final Quad quad;
+    protected @Nullable CachedFormat format;
+    protected @Nullable IVertexConsumer consumer;
+
+    protected QuadTransformer() {
+        quad = new Quad();
+    }
+
+    public QuadTransformer(IVertexConsumer consumer) {
+        this(consumer.getVertexFormat(), consumer);
+    }
+
+    public QuadTransformer(VertexFormat format, IVertexConsumer consumer) {
+        this(CachedFormat.lookup(format), consumer);
+    }
+
+    public QuadTransformer(CachedFormat format, IVertexConsumer consumer) {
+        this.format = format;
+        this.consumer = consumer;
+        quad = new Quad(format);
+    }
+
+    @Override
+    @OverridingMethodsMustInvokeSuper
+    public void reset(CachedFormat format) {
+        this.format = format;
+        quad.reset(format);
+    }
+
+    @Override
+    public void setParent(@Nullable IVertexConsumer parent) {
+        consumer = parent;
+    }
+
+    @Override
+    @OverridingMethodsMustInvokeSuper
+    public void setInputQuad(Quad quad) {
+        if (consumer instanceof IPipelineConsumer) {
+            ((IPipelineConsumer) consumer).setInputQuad(quad);
+        }
+    }
+
+	@Override public VertexFormat getVertexFormat() { return requireNonNull(format).format; }
+	@Override public void setQuadTint( int tint ) { quad.setQuadTint( tint ); }
+	@Override public void setQuadOrientation( Direction orientation ) { quad.setQuadOrientation( orientation ); }
+	@Override public void setApplyDiffuseLighting( boolean diffuse ) { quad.setApplyDiffuseLighting( diffuse ); }
+	@Override public void setTexture( TextureAtlasSprite texture ) { quad.setTexture( texture ); }
+
+    @Override
+    public void put(int element, float... data) {
+        quad.put(element, data);
+        if (quad.full) {
+            onFull();
+        }
+    }
+
+    @Override
+    public void put(Quad quad) {
+        this.quad.put(quad);
+        onFull();
+    }
+
+    public abstract boolean transform();
+
+    public void onFull() {
+        if (transform()) {
+            quad.pipe(requireNonNull(consumer));
+        }
+    }
+
+    private final static double EPSILON = 0.00001;
+
+    public static boolean epsComp(float a, float b) {
+        if (a == b) {
+            return true;
+        } else {
+            return Math.abs(a - b) < EPSILON;
+        }
+    }
+}

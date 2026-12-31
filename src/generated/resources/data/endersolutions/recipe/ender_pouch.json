@@ -1,0 +1,26 @@
+{
+  "type": "endersolutions:create_recipe",
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "L": {
+      "tag": "c:leathers"
+    },
+    "P": {
+      "tag": "c:ender_pearls"
+    },
+    "W": {
+      "tag": "c:wools"
+    }
+  },
+  "pattern": [
+    "BLB",
+    "LPL",
+    "BWB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "endersolutions:ender_pouch"
+  }
+}

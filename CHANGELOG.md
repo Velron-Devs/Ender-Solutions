@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.1]
+## [4.0.0]
 - Unofficial port of EnderStorage to Minecraft 26.3 and NeoForge 26.3.0.119.
 - Ender Chest, Ender Tank and Ender Pouch rewritten for the 26.3 rendering, item model and fluid transfer APIs.
 - The Ender Tank now sends its fluid when the chunk loads, so placed tanks show their contents after re-entering a world.
